@@ -96,6 +96,41 @@ On Linux, fontconfig is loaded while neoGUI runs, so building needs no
 fontconfig headers; without fontconfig, fonts are found by scanning the
 usual font folders.
 
+## Installing on Linux
+
+Installed, neoGUI is in the desktop's list of apps with its icon, the
+running window shows that icon, and text files can be opened with it. It
+needs Neovim 0.10 or newer in the `PATH`.
+
+From a sadl build, `dist/linux/install.sh` installs it for you alone, in
+`~/.local`, or with `--prefix` for everyone:
+
+```
+sadl build --release
+dist/linux/install.sh                              # ~/.local, no root needed
+sudo dist/linux/install.sh --prefix /usr/local     # or for everyone
+dist/linux/install.sh --uninstall                  # same --prefix as before
+```
+
+From a CMake build, `cmake --install build` installs the same files, under
+`/usr/local` unless `--prefix` says otherwise.
+
+`dist/linux/package.sh` makes a `.deb` and an `.rpm` in `target/package/`
+with [nFPM](https://nfpm.goreleaser.com), from a sadl build or, with
+`--binary`, any other. A package asks for the C library the program was
+built against or newer, so build it on the oldest system it is for.
+
+```
+dist/linux/package.sh
+sudo apt install ./target/package/neogui_0.1.0-1_amd64.deb
+```
+
+The files are in `dist/linux/`: the desktop entry, the icon (drawn from
+`assets/logo/neogui-icon.svg`, with its PNG sizes made by `render-icons.sh`)
+and the AppStream description that software centres show. All are named
+`io.github.drewdalmedo.neogui`, the app id in `Sadl.toml`, which the window
+also gives the desktop to find them by.
+
 ## What is not done yet
 
 - Colour emoji need a FreeType built with PNG support. The FreeType that
@@ -107,8 +142,8 @@ usual font folders.
   through CoreText is still to come.
 - Text an input method is composing is drawn at the cursor, but has not
   been tried with a real input method yet.
-- Still to come: a window icon, `--server` tried on Windows, CI, and
-  installers and packages.
+- Still to come: an icon in the program itself for Windows and macOS,
+  `--server` tried on Windows, CI, and a Windows installer.
 
 ## License
 

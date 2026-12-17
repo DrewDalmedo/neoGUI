@@ -150,7 +150,22 @@ neogui_warnings(neogui)
 install(TARGETS neogui RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES LICENSE THIRD-PARTY-NOTICES.md README.md DESTINATION ${CMAKE_INSTALL_DOCDIR})
 if(UNIX AND NOT APPLE)
-  install(FILES dist/linux/${NEOGUI_APP_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+  # What the desktop needs to list neoGUI with its icon. The same files as
+  # dist/linux/install.sh installs for a sadl build.
+  set(neogui_dist "${PROJECT_SOURCE_DIR}/dist/linux")
+  install(CODE "
+    set(NEOGUI_DESKTOP_ENTRY \"${neogui_dist}/${NEOGUI_APP_ID}.desktop\")
+    set(NEOGUI_INSTALL_BINDIR \"${CMAKE_INSTALL_BINDIR}\")
+    set(NEOGUI_INSTALL_DATADIR \"${CMAKE_INSTALL_DATADIR}\")
+  ")
+  install(SCRIPT dist/linux/install-desktop-entry.cmake)
+  set(neogui_icons "${CMAKE_INSTALL_DATADIR}/icons/hicolor")
+  install(FILES "${neogui_dist}/${NEOGUI_APP_ID}.svg" DESTINATION "${neogui_icons}/scalable/apps")
+  foreach(size 16 24 32 48 64 128 256 512)
+    install(FILES "${neogui_dist}/icons/${size}x${size}/${NEOGUI_APP_ID}.png"
+            DESTINATION "${neogui_icons}/${size}x${size}/apps")
+  endforeach()
+  install(FILES "${neogui_dist}/${NEOGUI_APP_ID}.metainfo.xml" DESTINATION "${CMAKE_INSTALL_DATADIR}/metainfo")
 endif()
 
 # ---- Tests ------------------------------------------------------------------------
