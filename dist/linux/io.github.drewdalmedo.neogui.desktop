@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=neoGUI
+GenericName=Text Editor
+Comment=Edit text files with Neovim
+Exec=neogui %F
+Terminal=false
+Categories=Utility;TextEditor;Development;
+Keywords=Text;Editor;Vim;Neovim;
+MimeType=text/plain;
+StartupWMClass=io.github.drewdalmedo.neogui

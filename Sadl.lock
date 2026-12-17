@@ -1,0 +1,17 @@
+# This file is written by sadl. It records the exact versions the project
+# builds with. Commit it, and do not edit it by hand.
+version = 1
+
+[[package]]
+name = "sdl"
+version = "3.2.30"
+git = "https://github.com/libsdl-org/SDL.git"
+tag = "release-3.2.30"
+commit = "f5e5f6588921eed3d7d048ce43d9eb1ff0da0ffc"
+
+[[package]]
+name = "sdl_ttf"
+version = "3.2.2"
+git = "https://github.com/libsdl-org/SDL_ttf.git"
+tag = "release-3.2.2"
+commit = "a1ce3670aec736ecbf0936c43f2f0cc53aa61e5b"

@@ -1,0 +1,15 @@
+[package]
+name = "neogui"
+version = "0.1.0"
+
+[app]
+name = "neoGUI"
+id = "io.github.drewdalmedo.neogui"
+
+[dependencies]
+sdl = "3.2"
+sdl_ttf = "3.2"
+mpack = { path = "third_party/mpack", sources = ["neogui_mpack.c"], include = ["."] }
+
+[target.windows]
+defines = ["NOMINMAX"]

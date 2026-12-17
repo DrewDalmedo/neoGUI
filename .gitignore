@@ -1,0 +1,9 @@
+# sadl
+/target/
+# CMake
+/build*/
+/out/
+# Editors
+.vscode/
+.idea/
+*.swp
