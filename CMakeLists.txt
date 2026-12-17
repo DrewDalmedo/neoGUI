@@ -129,6 +129,9 @@ if(WIN32)
   target_compile_definitions(neogui_core PUBLIC NOMINMAX _CRT_SECURE_NO_WARNINGS)
   # MSVC finds these through #pragma comment; other compilers need them named.
   target_link_libraries(neogui_core PUBLIC dwrite ws2_32)
+elseif(NOT APPLE)
+  # dlopen(), for the title bar: part of libc since glibc 2.34, libdl before.
+  target_link_libraries(neogui_core PUBLIC ${CMAKE_DL_LIBS})
 endif()
 
 function(neogui_warnings target)

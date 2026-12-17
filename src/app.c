@@ -5,6 +5,7 @@
 #include "msg.h"
 #include "render.h"
 #include "nvrpc.h"
+#include "titlebar.h"
 #include "transport.h"
 #include "ui.h"
 #include "util.h"
@@ -731,6 +732,9 @@ static void handle_event(App *app, SDL_Event *ev)
     case SDL_EVENT_WINDOW_EXPOSED:
         present(app);
         break;
+    case SDL_EVENT_SYSTEM_THEME_CHANGED:
+        titlebar_follow_system_theme(app->window);
+        break;
     case SDL_EVENT_RENDER_TARGETS_RESET:
         ui_mark_all_dirty(&app->ui);
         draw_frame(app);
@@ -799,6 +803,7 @@ int app_run(const Options *opt)
         return 1;
     }
 
+    titlebar_follow_system_theme(NULL);
     app->window = SDL_CreateWindow("neoGUI", 800, 600,
                                    SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY | SDL_WINDOW_HIDDEN);
     if (!app->window) {
