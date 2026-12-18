@@ -1,0 +1,42 @@
+# neoGUI's .deb and .rpm, made with nFPM (https://nfpm.goreleaser.com).
+# Run dist/linux/package.sh, which sets the variables below, puts the files
+# in place in target/package/stage with install.sh, and runs nFPM from
+# target/package.
+name: neogui
+arch: ${NEOGUI_ARCH}
+platform: linux
+version: ${NEOGUI_VERSION}
+release: 1
+section: editors
+priority: optional
+maintainer: Drew Dalmedo
+homepage: https://github.com/DrewDalmedo/neoGUI
+license: MIT
+description: |-
+  A lean window for Neovim
+  neoGUI runs Neovim in a window of its own, with your own configuration
+  and plugins, any installed font with its ligatures, and sharp text at
+  every display scale. It needs Neovim 0.10 or newer.
+
+contents:
+  - src: stage/usr
+    dst: /usr
+    type: tree
+
+# SDL loads the rest itself when it starts: Wayland or X11, and libdecor
+# for the title bar under GNOME on Wayland.
+depends:
+  - libc6 (>= ${NEOGUI_GLIBC})
+  - libgcc-s1
+recommends:
+  - neovim (>= 0.10)
+  - libdecor-0-0
+
+overrides:
+  rpm:
+    depends:
+      - glibc >= ${NEOGUI_GLIBC}
+      - libgcc
+    recommends:
+      - neovim >= 0.10
+      - libdecor

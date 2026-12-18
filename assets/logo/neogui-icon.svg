@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 25 132 150" width="132" height="150">
+  <title>neoGUI</title>
+  <defs>
+    <clipPath id="right-half"><rect x="110" y="0" width="110" height="200"/></clipPath>
+  </defs>
+  <polygon points="110,34 167,67 167,133 110,166 53,133 53,67" fill="none" stroke="#1F7FC1" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="110,34 167,67 167,133 110,166 53,133 53,67" fill="none" stroke="#4C9A3C" stroke-width="10" stroke-linejoin="round" clip-path="url(#right-half)"/>
+  <polyline points="96.5,84 112.5,100 96.5,116" fill="none" stroke="#1F7FC1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="120.5" y="80" width="7" height="40" rx="1.5" fill="#4C9A3C"/>
+</svg>

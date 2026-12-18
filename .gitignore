@@ -1,0 +1,13 @@
+# sadl
+/target/
+# CMake
+/build*/
+/out/
+# Editors and tools
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+/.cache/
+/compile_commands.json

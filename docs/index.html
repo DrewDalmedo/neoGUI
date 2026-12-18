@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- neoGUI's GitHub Pages site, served from this docs/ folder: plain HTML and CSS, with no build step. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>neoGUI: a lean window for Neovim</title>
+  <meta name="description" content="neoGUI is a small, fast Neovim GUI written in C11 with SDL3, FreeType and HarfBuzz. It draws Neovim's grid and nothing else.">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="neoGUI: a lean window for Neovim">
+  <meta property="og:description" content="A small, fast Neovim GUI in C11 with SDL3, FreeType and HarfBuzz. Any installed font, with ligatures, and sharp text at every scale.">
+  <meta property="og:url" content="https://drewdalmedo.github.io/neoGUI/">
+  <meta property="og:image" content="https://drewdalmedo.github.io/neoGUI/screenshot.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">
+        <img src="logo.svg" alt="" width="28" height="32">
+        <span>neoGUI</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#settings">Settings</a>
+        <a href="https://github.com/DrewDalmedo/neoGUI">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Version 0.1.0 · MIT license</p>
+          <h1>A lean window<br>for <span class="accent-blue">Neo</span><span class="accent-green">vim</span>.</h1>
+          <p class="lede">
+            neoGUI is a small native Neovim GUI, written in C11 with SDL3,
+            FreeType and HarfBuzz. It draws Neovim's grid and nothing else:
+            no animations, no redraw unless Neovim says the screen changed,
+            and no CPU used while nothing happens.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#install">Build and install</a>
+            <a class="button" href="https://github.com/DrewDalmedo/neoGUI">Source on GitHub</a>
+          </div>
+        </div>
+        <img class="hero-logo" src="logo.svg" alt="The neoGUI logo: a hexagon, half blue and half green, around a prompt and a cursor" width="264" height="300">
+      </div>
+    </section>
+
+    <section class="shot" aria-label="Screenshot">
+      <div class="wrap">
+        <figure>
+          <img src="screenshot.png" width="1800" height="912"
+               alt="neoGUI showing two C files side by side in JetBrains Mono, with its ligatures for arrows and comparisons">
+          <figcaption>Two files side by side in JetBrains Mono, with its ligatures, at 1.5× scale.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" class="band">
+      <div class="wrap">
+        <h2>What it adds to Neovim</h2>
+        <p class="section-lede">
+          neoGUI shows Neovim as a terminal would, with your own
+          configuration and plugins, and adds what a terminal cannot.
+        </p>
+        <ul class="cards">
+          <li class="card">
+            <h3>Any installed font</h3>
+            <p>Set <code>guifont</code> to a list of fonts. Characters the first one lacks come from the next, then from a font the system suggests. Ligatures are on by default.</p>
+          </li>
+          <li class="card">
+            <h3>Sharp at every scale</h3>
+            <p>Text follows each monitor's own scale as the window moves between them, and <code>g:neogui_scale</code> makes everything larger or smaller on top of it.</p>
+          </li>
+          <li class="card">
+            <h3>Quiet</h3>
+            <p>A frame is drawn only when Neovim has finished a change. Between changes neoGUI waits, and uses no CPU.</p>
+          </li>
+          <li class="card">
+            <h3>Your Neovim, as it is</h3>
+            <p>Your <code>init.lua</code>, plugins and colour scheme work unchanged. <code>--server</code> attaches to a Neovim that is already running.</p>
+          </li>
+          <li class="card">
+            <h3>At home on the Linux desktop</h3>
+            <p>Installed, it is in the app list with its icon and opens text files. Under GNOME on Wayland, its title bar follows the system's dark or light style.</p>
+          </li>
+          <li class="card">
+            <h3>Small</h3>
+            <p>One program. A release build has SDL3, FreeType and HarfBuzz built in, and on Linux links only to the C library, <code>libm</code> and <code>libgcc_s</code>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="scope">
+      <div class="wrap two-col">
+        <div>
+          <h2>What it leaves out, on purpose</h2>
+          <p>neoGUI is meant to stay small.</p>
+        </div>
+        <ul class="plain-list">
+          <li><strong>No animations.</strong> The cursor does not glide, scrolling does not ease, and nothing fades.</li>
+          <li><strong>Only Neovim's grid.</strong> neoGUI uses Neovim's <code>ext_linegrid</code> interface and none of the others, so the popup menu, the command line, messages and tabs are drawn by Neovim in the grid, as in a terminal.</li>
+          <li><strong>Few settings of its own.</strong> Fonts, colours and everything else are set in Neovim.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="platforms" class="band">
+      <div class="wrap">
+        <h2>Platforms</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Platform</th><th scope="col">State</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Linux, on X11 and Wayland</td><td><span class="status ok">Works</span> Installs with an app entry and icon.</td></tr>
+              <tr><td>Windows 10 and 11</td><td><span class="status partial">Builds</span> Cross-compiled with MinGW, but not yet tried on Windows.</td></tr>
+              <tr><td>macOS</td><td><span class="status todo">Not built yet</span> The code is there.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Every platform needs Neovim 0.10 or newer.</p>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2>Build and install</h2>
+        <p class="section-lede">
+          There are no ready-made downloads yet: neoGUI is built from its
+          source. It needs CMake 3.16 or newer, a C11 compiler, and on Linux
+          the development packages SDL3 builds against (X11, Wayland,
+          xkbcommon and libdecor).
+        </p>
+
+        <div class="steps">
+          <div class="step">
+            <h3><span class="num">1</span> Build</h3>
+            <pre><code>git clone --recurse-submodules https://github.com/DrewDalmedo/neoGUI.git
+cd neoGUI
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build</code></pre>
+            <p>This builds SDL3, FreeType and HarfBuzz from the repository's submodules and links them in. To use your system's own libraries instead, add <code>-DNEOGUI_VENDORED=OFF</code>; see <a href="https://github.com/DrewDalmedo/neoGUI/blob/main/PACKAGING.md">PACKAGING.md</a>.</p>
+          </div>
+
+          <div class="step">
+            <h3><span class="num">2</span> Install on Linux</h3>
+            <pre><code>cmake --install build --prefix ~/.local   # for you alone
+sudo cmake --install build                # or for everyone, in /usr/local</code></pre>
+            <p>neoGUI is then in your desktop's list of apps, with its icon, and can open text files.</p>
+          </div>
+
+          <div class="step">
+            <h3><span class="num">3</span> Or make a package</h3>
+            <pre><code>dist/linux/package.sh --binary build/neogui
+sudo apt install ./target/package/neogui_0.1.0-1_amd64.deb</code></pre>
+            <p>Makes a <code>.deb</code> and an <code>.rpm</code> with <a href="https://nfpm.goreleaser.com">nFPM</a>. Build on the oldest system the package is for.</p>
+          </div>
+        </div>
+
+        <p class="note">
+          GitHub's “Download ZIP” leaves out the submodules, so clone the
+          repository as above. Then run <code>neogui</code>, or
+          <code>neogui file.txt</code>; options are in
+          <code>neogui --help</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="settings" class="band">
+      <div class="wrap two-col">
+        <div>
+          <h2>Settings</h2>
+          <p>
+            They are set in Neovim, in <code>init.lua</code> or at any time,
+            and take effect at once.
+          </p>
+          <p>
+            neoGUI sets <code>vim.g.neogui</code> when it attaches, so a
+            configuration can tell it is running in neoGUI.
+          </p>
+        </div>
+        <pre><code><span class="c">-- fonts in order, then the size</span>
+vim.o.guifont = <span class="s">"JetBrains Mono,Noto Sans Mono CJK SC:h13"</span>
+<span class="c">-- extra pixels between lines</span>
+vim.o.linespace = 2
+<span class="c">-- on top of the display's own scale</span>
+vim.g.neogui_scale = 1.25
+<span class="c">-- ligatures are on by default</span>
+vim.g.neogui_ligatures = false</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>
+        neoGUI is free software under the
+        <a href="https://github.com/DrewDalmedo/neoGUI/blob/main/LICENSE">MIT license</a>.
+        The libraries it includes are listed in its
+        <a href="https://github.com/DrewDalmedo/neoGUI/blob/main/THIRD-PARTY-NOTICES.md">third-party notices</a>.
+      </p>
+      <p>
+        <a href="https://github.com/DrewDalmedo/neoGUI">Source</a> ·
+        <a href="https://github.com/DrewDalmedo/neoGUI/issues">Issues</a> ·
+        <a href="https://github.com/DrewDalmedo/neoGUI/blob/main/CHANGELOG.md">Changelog</a> ·
+        <a href="https://github.com/DrewDalmedo/neoGUI/blob/main/CONTRIBUTING.md">Contributing</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

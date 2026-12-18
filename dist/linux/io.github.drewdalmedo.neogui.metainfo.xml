@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What software centres show about neoGUI: https://www.freedesktop.org/software/appstream/docs/ -->
+<component type="desktop-application">
+  <id>io.github.drewdalmedo.neogui</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>neoGUI</name>
+  <summary>A lean window for Neovim</summary>
+  <developer id="io.github.drewdalmedo">
+    <name>Drew Dalmedo</name>
+  </developer>
+
+  <description>
+    <p>
+      neoGUI runs Neovim in a window of its own. It shows Neovim as it is,
+      with your own configuration and plugins, and adds what a terminal
+      cannot: any installed font, with its ligatures, and sharp text at every
+      display scale.
+    </p>
+    <p>
+      Set the font with the guifont option, and the size of everything with
+      g:neogui_scale. neoGUI needs Neovim 0.10 or newer.
+    </p>
+  </description>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Two files side by side</caption>
+      <image>https://raw.githubusercontent.com/DrewDalmedo/neoGUI/main/assets/screenshots/neogui.png</image>
+    </screenshot>
+  </screenshots>
+
+  <launchable type="desktop-id">io.github.drewdalmedo.neogui.desktop</launchable>
+  <url type="homepage">https://github.com/DrewDalmedo/neoGUI</url>
+  <url type="bugtracker">https://github.com/DrewDalmedo/neoGUI/issues</url>
+
+  <provides>
+    <binary>neogui</binary>
+  </provides>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-17" type="development"/>
+  </releases>
+</component>
