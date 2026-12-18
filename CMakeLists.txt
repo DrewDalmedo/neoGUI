@@ -10,7 +10,21 @@
 # which is how releases are made. -DNEOGUI_VENDORED=OFF uses the system's
 # FreeType and HarfBuzz, and its SDL3 unless -DNEOGUI_VENDORED_SDL3=ON.
 cmake_minimum_required(VERSION 3.16...3.28)
-project(neogui VERSION 0.1.0 DESCRIPTION "A lean Neovim GUI" LANGUAGES C)
+
+# The version and the app id are kept in Sadl.toml alone.
+function(neogui_read_sadl_toml key out)
+  file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/Sadl.toml" line REGEX "^${key} *= *\"[^\"]+\"" LIMIT_COUNT 1)
+  string(REGEX REPLACE "^${key} *= *\"([^\"]+)\".*" "\\1" value "${line}")
+  if(value STREQUAL "")
+    message(FATAL_ERROR "Sadl.toml has no ${key}.")
+  endif()
+  set(${out} "${value}" PARENT_SCOPE)
+endfunction()
+neogui_read_sadl_toml(version neogui_version)
+neogui_read_sadl_toml(id NEOGUI_APP_ID)
+
+project(neogui VERSION ${neogui_version} DESCRIPTION "A lean Neovim GUI" LANGUAGES C)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS Sadl.toml)
 
 include(CMakeDependentOption)
 include(GNUInstallDirs)
@@ -25,8 +39,6 @@ else()
 endif()
 option(NEOGUI_TESTS "Build the unit tests" ${neogui_top_level})
 option(NEOGUI_WERROR "Treat compiler warnings as errors" OFF)
-
-set(NEOGUI_APP_ID "io.github.drewdalmedo.neogui")
 
 # The oldest versions neoGUI is built against.
 set(NEOGUI_MIN_SDL3 3.2.4)

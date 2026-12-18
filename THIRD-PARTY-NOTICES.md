@@ -15,6 +15,23 @@ every build.
 FreeType and HarfBuzz are the copies SDL_ttf 3.2.2 bundles; SDL_ttf's
 build files build them, and SDL_ttf itself is not part of neoGUI.
 
+These libraries in turn include code under licenses of its own, which is
+in neoGUI's program too and listed below each:
+
+| Code | In | License |
+|---|---|---|
+| HIDAPI | SDL | BSD-style |
+| yuv2rgb | SDL | BSD-3-Clause |
+| Wayland protocol code (Linux only) | SDL | MIT, and one under a permission notice |
+| zlib 1.3 | FreeType | zlib |
+| Universal Shaping Engine data | HarfBuzz | MIT (Microsoft) |
+
+SDL's own qsort is under the zlib license like the rest of SDL, and its
+memory allocator (dlmalloc) is in the public domain.
+
+What neoGUI loads from the system while it runs, such as fontconfig,
+the Wayland and X11 libraries, libdecor and GTK, is not part of it.
+
 Portions of this software are copyright © 2023 The FreeType Project
 (https://freetype.org). All rights reserved.
 
@@ -39,6 +56,145 @@ freely, subject to the following restrictions:
    misrepresented as being the original software.
 3. This notice may not be removed or altered from any source distribution.
 
+```
+
+### HIDAPI, in SDL
+
+Used under the BSD-style license, one of the three it offers.
+
+```
+Copyright (c) 2010, Alan Ott, Signal 11 Software
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of Signal 11 Software nor the names of its
+      contributors may be used to endorse or promote products derived from
+      this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+```
+
+### yuv2rgb, in SDL
+
+```
+Copyright (c) 2016, Adrien Descamps
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of yuv2rgb nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### Wayland protocols, in SDL on Linux
+
+SDL's Wayland support includes code generated from these protocol
+descriptions in `external/SDL/wayland-protocols`.
+
+- `alpha_modifier_v1`: Copyright © 2024 Xaver Hugl
+- `color_management_v1`: Copyright 2019 Sebastian Wick; Copyright 2019 Erwin Burema; Copyright 2020 AMD; Copyright 2020-2024 Collabora, Ltd; Copyright 2024 Xaver Hugl; Copyright 2022-2025 Red Hat, Inc
+- `cursor_shape_v1`: Copyright 2018 The Chromium Authors; Copyright 2023 Simon Ser
+- `fractional_scale_v1`: Copyright © 2022 Kenny Levinsen
+- `frog_color_management_v1`: Copyright © 2023 Joshua Ashton for Valve Software; Copyright © 2023 Xaver Hugl
+- `idle_inhibit_unstable_v1`: Copyright © 2015 Samsung Electronics Co., Ltd
+- `input_timestamps_unstable_v1`: Copyright © 2017 Collabora, Ltd
+- `keyboard_shortcuts_inhibit_unstable_v1`: Copyright © 2017 Red Hat Inc
+- `pointer_constraints_unstable_v1`: Copyright © 2014 Jonas Ådahl; Copyright © 2015 Red Hat Inc
+- `wp_primary_selection_unstable_v1`: Copyright © 2015, 2016 Red Hat
+- `relative_pointer_unstable_v1`: Copyright © 2014 Jonas Ådahl; Copyright © 2015 Red Hat Inc
+- `tablet_v2`: Copyright 2014 © Stephen "Lyude" Chandler Paul; Copyright 2015-2016 © Red Hat, Inc
+- `viewporter`: Copyright © 2013-2016 Collabora, Ltd
+- `wayland`: Copyright © 2008-2011 Kristian Høgsberg; Copyright © 2010-2011 Intel Corporation; Copyright © 2012-2013 Collabora, Ltd
+- `xdg_activation_v1`: Copyright © 2020 Aleix Pol Gonzalez <aleixpol@kde.org>; Copyright © 2020 Carlos Garnacho <carlosg@gnome.org>
+- `xdg_decoration_unstable_v1`: Copyright © 2018 Simon Ser
+- `xdg_dialog_v1`: Copyright © 2023 Carlos Garnacho
+- `xdg_foreign_unstable_v2`: Copyright © 2015-2016 Red Hat Inc
+- `xdg_output_unstable_v1`: Copyright © 2017 Red Hat Inc
+- `xdg_shell`: Copyright © 2008-2013 Kristian Høgsberg; Copyright © 2013 Rafael Antognolli; Copyright © 2013 Jasper St. Pierre; Copyright © 2010-2013 Intel Corporation; Copyright © 2015-2017 Samsung Electronics Co., Ltd; Copyright © 2015-2017 Red Hat Inc
+- `xdg_toplevel_icon_v1`: Copyright © 2023-2024 Matthias Klumpp; Copyright © 2024 David Edmundson
+
+Under this license:
+
+```
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice (including the next
+paragraph) shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+```
+
+- `text_input_unstable_v3`: Copyright © 2012, 2013 Intel Corporation; Copyright © 2015, 2016 Jan Arne Petersen; Copyright © 2017, 2018 Red Hat, Inc; Copyright © 2018 Purism SPC
+
+Under this license:
+
+```
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that copyright
+notice and this permission notice appear in supporting documentation, and
+that the name of the copyright holders not be used in advertising or
+publicity pertaining to distribution of the software without specific,
+written prior permission. The copyright holders make no representations
+about the suitability of this software for any purpose. It is provided "as
+is" without express or implied warranty.
+
+THE COPYRIGHT HOLDERS DISCLAIM ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,
+INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT
+SHALL THE COPYRIGHT HOLDERS BE LIABLE FOR ANY SPECIAL, INDIRECT OR
+CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE
+OF THIS SOFTWARE.
 ```
 
 ## FreeType
@@ -218,6 +374,30 @@ Legal Terms
 --- end of FTL.TXT ---
 ```
 
+### zlib, in FreeType
+
+FreeType's gzip module includes parts of zlib 1.3.
+
+```
+Copyright (C) 1995-2023 Jean-loup Gailly and Mark Adler
+
+  This software is provided 'as-is', without any express or implied
+  warranty.  In no event will the authors be held liable for any damages
+  arising from the use of this software.
+
+  Permission is granted to anyone to use this software for any purpose,
+  including commercial applications, and to alter it and redistribute it
+  freely, subject to the following restrictions:
+
+  1. The origin of this software must not be misrepresented; you must not
+     claim that you wrote the original software. If you use this software
+     in a product, an acknowledgment in the product documentation would be
+     appreciated but is not required.
+  2. Altered source versions must be plainly marked as such, and must not be
+     misrepresented as being the original software.
+  3. This notice may not be removed or altered from any source distribution.
+```
+
 ## HarfBuzz
 
 ```
@@ -263,6 +443,35 @@ BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
 FITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PROVIDED HEREUNDER IS
 ON AN "AS IS" BASIS, AND THE COPYRIGHT HOLDER HAS NO OBLIGATION TO
 PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+```
+
+### Universal Shaping Engine data, in HarfBuzz
+
+HarfBuzz's tables for the Universal Shaping Engine are made from
+Microsoft's data.
+
+```
+MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE
 ```
 
 ## MPack

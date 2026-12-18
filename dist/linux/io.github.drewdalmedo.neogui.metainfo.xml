@@ -24,6 +24,13 @@
     </p>
   </description>
 
+  <screenshots>
+    <screenshot type="default">
+      <caption>Two files side by side</caption>
+      <image>https://raw.githubusercontent.com/DrewDalmedo/neoGUI/main/assets/screenshots/neogui.png</image>
+    </screenshot>
+  </screenshots>
+
   <launchable type="desktop-id">io.github.drewdalmedo.neogui.desktop</launchable>
   <url type="homepage">https://github.com/DrewDalmedo/neoGUI</url>
   <url type="bugtracker">https://github.com/DrewDalmedo/neoGUI/issues</url>

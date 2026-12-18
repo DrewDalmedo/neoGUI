@@ -35,6 +35,11 @@ if [ -z "$binary" ]; then
 fi
 
 version=$(sed -n 's/^version *= *"\(.*\)"$/\1/p' "$top/Sadl.toml" | head -n 1)
+metainfo=$dist/io.github.drewdalmedo.neogui.metainfo.xml
+if ! grep -q "<release version=\"$version\"" "$metainfo"; then
+    echo "package.sh: $metainfo has no <release> for $version, the version in Sadl.toml." >&2
+    exit 1
+fi
 case $(uname -m) in
 x86_64) arch=amd64 ;;
 aarch64 | arm64) arch=arm64 ;;
